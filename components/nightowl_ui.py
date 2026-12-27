@@ -215,12 +215,25 @@ def setup(title):
         color: var(--ink);
     }}
 
+    /* Consistent, readable alert styling across every dashboard page */
     [data-testid="stAlert"] {{
+        background: #FAF8F2 !important;
+        border: 1px solid #D9D3C7 !important;
+        border-left: 4px solid #849078 !important;
         border-radius: 9px;
     }}
 
-    [data-testid="stAlert"] p {{
-        color: var(--ink) !important;
+    [data-testid="stAlert"] p,
+    [data-testid="stAlert"] li,
+    [data-testid="stAlert"] span,
+    [data-testid="stAlert"] strong,
+    [data-testid="stAlert"] [data-testid="stMarkdownContainer"] {{
+        color: #20231F !important;
+    }}
+
+    [data-testid="stAlert"] code {{
+        color: #20231F !important;
+        background: #EAE4D8 !important;
     }}
 
     [data-testid="stPlotlyChart"] {{
