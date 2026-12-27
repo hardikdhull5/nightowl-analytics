@@ -32,3 +32,10 @@ Executive Overview; Night vs Day; City Performance; Unit Economics; Experiment A
 Contribution is a modelled estimate, not audited operating profit. Refund GMV rate is value-based, not refund-order incidence. Experiment lift is behavioural, not proof of incremental profit. Forecast is a scenario sensitivity, not a predictive model. The local assistant answers only from generated reports and needs no API key.
 
 Raw files in `data/raw/` are treated as immutable. Derived files are written to `data/processed/` and `reports/`. Exclude `.venv`, secrets and caches from submission.
+
+## Links
+- GitHub Repository: https://github.com/hardikdhull5/nightowl-analytics
+- Live Dashboard: PASTE_YOUR_STREAMLIT_URL
+
+## Deployment
+The Streamlit application automatically generates missing processed datasets from the raw files on startup. No manual preprocessing is required for the deployed application.
