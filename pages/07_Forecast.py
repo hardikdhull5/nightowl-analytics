@@ -1,0 +1,32 @@
+from components.nightowl_ui import *
+from src.forecasting import build_scenarios
+import json
+setup("Forecast")
+d = launch_orders(); n = d[d.is_night].copy()
+heading("06", "FORWARD VIEW", "What happens if night demand changes?", "A four-week operating sensitivity—not a predictive model. Variable contribution and fixed store-night costs are separate.")
+daily = n.groupby(pd.to_datetime(n["order_date"]).dt.normalize()).size().rename("Orders")
+calendar = pd.date_range(daily.index.min(), daily.index.max(), freq="D")
+daily = daily.reindex(calendar, fill_value=0)
+if len(daily) < 14:
+    st.warning("Fewer than 14 daily observations are available; scenarios are unstable."); st.stop()
+a6 = q(6)
+stores = pd.read_csv(DATA / "stores_clean.csv")
+store_count = int(stores["night_enabled"].astype(str).str.lower().isin(["true", "1", "yes"]).sum())
+cost = json.loads((ROOT / "data" / "raw" / "cost_sheet.json").read_text())
+variable_cm = a6["night"] + a6["night_cost_total"] / len(n)
+scenarios, baseline, volatility = build_scenarios(daily, variable_cm, store_count, float(cost["night_store_cost_per_store_per_night_inr"]), 28)
+a,b,c = st.columns(3)
+with a: kpi("Recent daily night orders", f"{baseline:,.1f}", "Latest 28 dates, incl. zero-order dates")
+with b: kpi("Daily demand volatility", f"{volatility:,.1f}", "Standard deviation")
+with c: kpi("Variable contribution / order", money(variable_cm), "Before fixed store-night cost", SAGE)
+st.divider(); st.subheader("Historical demand")
+hist = daily.tail(28).rename_axis("Date").reset_index()
+fig = px.bar(hist, x="Date", y="Orders", color_discrete_sequence=[RED]); fig.update_layout(yaxis_title="Delivered night orders"); plot(fig, 350)
+st.subheader("Four-week scenario economics")
+show = scenarios[["Scenario", "Projected orders", "Variable contribution (INR)", "Fixed store-night cost (INR)", "Total contribution (INR)"]].copy()
+for col in ["Variable contribution (INR)", "Fixed store-night cost (INR)", "Total contribution (INR)"]:
+    show[col] = show[col].map(lambda x: money(x, 0))
+st.dataframe(show, width="stretch", hide_index=True)
+st.caption(f"Assumptions: {store_count} enabled stores × 28 nights × ₹{cost['night_store_cost_per_store_per_night_inr']:,.0f} per store-night. Scenarios: -10%, flat, +10%, +20% versus recent daily average. Variable contribution is reconstructed from historical contribution and fixed-cost allocation.")
+st.warning("Sensitivity only: assumes unchanged store footprint and variable contribution. It does not model seasonality, capacity, city/store closures, changing rider costs or promotions.")
+st.markdown("<div class='insight'><div class='eyebrow'>DECISION RULE</div><h3>Demand growth is not a substitute for positive contribution.</h3><p>Use store-level evidence to identify where density can absorb fixed costs. Scale only after sustained positive contribution and service guardrails.</p></div>", unsafe_allow_html=True)

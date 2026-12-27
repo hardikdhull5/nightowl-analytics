@@ -1,0 +1,22 @@
+{
+  "randomisation_unit": "customer",
+  "analysis_unit": "assigned customer",
+  "treatment_users": 21098,
+  "control_users": 20902,
+  "treatment_night_orders": 15754,
+  "control_night_orders": 13589,
+  "treatment_mean": 0.74670584889563,
+  "control_mean": 0.6501291742416994,
+  "absolute_difference": 0.0965766746539306,
+  "relative_lift_percent": 14.854997818945147,
+  "welch_t_statistic": 6.391413745619907,
+  "welch_degrees_freedom": 41543.08308187059,
+  "welch_p_value": 1.6609750493178342e-10,
+  "difference_ci_low": 0.06696001601422705,
+  "difference_ci_high": 0.12619333329363416,
+  "bootstrap_lift_ci_low": 10.279478436731678,
+  "bootstrap_lift_ci_high": 19.876270848520292,
+  "bootstrap_iterations": 5000,
+  "seed": 42,
+  "interpretation": "Statistically significant positive behavioural effect"
+}
