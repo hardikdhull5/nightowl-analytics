@@ -216,24 +216,34 @@ def setup(title):
     }}
 
     /* Consistent, readable alert styling across every dashboard page */
+
+    /* Force readable contrast on every Streamlit alert type */
     [data-testid="stAlert"] {{
         background: #FAF8F2 !important;
+        color: #20231F !important;
         border: 1px solid #D9D3C7 !important;
         border-left: 4px solid #849078 !important;
-        border-radius: 9px;
+        border-radius: 9px !important;
+    }}
+
+    [data-testid="stAlert"] > div,
+    [data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+    [data-testid="stAlert"] [data-testid="stMarkdownContainer"] > div {{
+        background: transparent !important;
+        color: #20231F !important;
     }}
 
     [data-testid="stAlert"] p,
-    [data-testid="stAlert"] li,
     [data-testid="stAlert"] span,
+    [data-testid="stAlert"] li,
     [data-testid="stAlert"] strong,
-    [data-testid="stAlert"] [data-testid="stMarkdownContainer"] {{
+    [data-testid="stAlert"] label {{
         color: #20231F !important;
     }}
 
-    [data-testid="stAlert"] code {{
-        color: #20231F !important;
-        background: #EAE4D8 !important;
+    [data-testid="stAlert"] svg {{
+        fill: #53634B !important;
+        color: #53634B !important;
     }}
 
     [data-testid="stPlotlyChart"] {{
