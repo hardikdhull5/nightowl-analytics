@@ -35,7 +35,7 @@ Raw files in `data/raw/` are treated as immutable. Derived files are written to 
 
 ## Links
 - GitHub Repository: https://github.com/hardikdhull5/nightowl-analytics
-- Live Dashboard: https://YOUR-ACTUAL-STREAMLIT-URL
+- Live Dashboard: https://nightowl-analytics-2c44b6yxqbjypuotadevbg.streamlit.app/
 
 ## Deployment
 The Streamlit application automatically generates missing processed datasets from the raw files on startup. No manual preprocessing is required for the deployed application.
